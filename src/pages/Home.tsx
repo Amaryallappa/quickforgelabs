@@ -196,8 +196,8 @@ export default function Home() {
               const Icon = pain.icon
               return (
                 <AnimatedSection key={i} delay={i * 0.08}>
-                  <GlassCard className="p-6 h-full">
-                    <div className="w-12 h-12 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center mb-5 shadow-sm">
+                  <GlassCard className="p-6 h-full text-center">
+                    <div className="w-12 h-12 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center mb-5 shadow-sm mx-auto">
                       <Icon size={22} className="text-accent-cyan" />
                     </div>
                     <p className="text-sm text-slate-600 leading-relaxed">{pain.text}</p>
@@ -232,15 +232,15 @@ export default function Home() {
               return (
                 <AnimatedSection key={svc.title} delay={i * 0.1}>
                   <Link to={svc.href}>
-                    <GlassCard hover className="p-6 h-full group">
-                      <div className={`w-12 h-12 rounded-xl ${svc.iconBg} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform shadow-md`}>
+                    <GlassCard hover className="p-6 h-full group text-center">
+                      <div className={`w-12 h-12 rounded-xl ${svc.iconBg} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform shadow-md mx-auto`}>
                         <Icon size={22} className="text-white" />
                       </div>
                       <h3 className="font-display font-semibold text-slate-900 mb-2 group-hover:text-accent-cyan transition-colors">
                         {svc.title}
                       </h3>
                       <p className="text-sm text-slate-500 leading-relaxed mb-4">{svc.body}</p>
-                      <span className="text-xs text-accent-blue flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-xs text-accent-blue flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity justify-center">
                         Explore <ChevronRight size={12} />
                       </span>
                     </GlassCard>
