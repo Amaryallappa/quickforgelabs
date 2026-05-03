@@ -32,6 +32,9 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
         className="max-w-sm w-full"
       >
         <GlassCard className="p-8 text-center">
+          <div className="mb-6">
+            <img src="/quickforgelabs2.png" alt="Logo" className="h-10 w-auto mx-auto" />
+          </div>
           <div className="w-16 h-16 rounded-full bg-accent-cyan/15 border border-accent-cyan/25 flex items-center justify-center mx-auto mb-5">
             <Lock size={28} className="text-accent-cyan" />
           </div>
