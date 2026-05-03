@@ -132,7 +132,6 @@ export default function Home() {
 
   return (
     <div className="overflow-hidden relative" onMouseMove={handleMouseMove}>
-      <div className="absolute inset-0 bg-grid-pattern opacity-100 pointer-events-none z-0" />
       
       {/* Dynamic Mouse Spotlight */}
       <motion.div
