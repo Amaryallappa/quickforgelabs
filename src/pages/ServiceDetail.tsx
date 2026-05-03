@@ -4,7 +4,7 @@ import AnimatedSection from '../components/ui/AnimatedSection'
 import GlassCard from '../components/ui/GlassCard'
 
 const serviceData: Record<string, {
-  icon: LucideIcon; title: string; tagline: string; sub: string
+  icon: LucideIcon; iconBg: string; title: string; tagline: string; sub: string
   sections: { title: string; items: string[] }[]
   process: string[]
   faq: { q: string; a: string }[]
