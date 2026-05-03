@@ -110,10 +110,8 @@ export default function Home() {
   const smoothY = useSpring(mouseY, { stiffness: 50, damping: 20 })
 
   function handleMouseMove(e: React.MouseEvent) {
-    if (!heroRef.current) return
-    const { left, top } = heroRef.current.getBoundingClientRect()
-    mouseX.set(e.clientX - left)
-    mouseY.set(e.clientY - top)
+    mouseX.set(e.clientX)
+    mouseY.set(e.clientY)
   }
 
   const { scrollYProgress } = useScroll({ 
@@ -133,22 +131,22 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="overflow-hidden relative">
+    <div className="overflow-hidden relative" onMouseMove={handleMouseMove}>
       <div className="absolute inset-0 bg-grid-pattern opacity-100 pointer-events-none z-0" />
       
+      {/* Dynamic Mouse Spotlight */}
+      <motion.div
+        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
+        style={{
+          background: useMotionTemplate`radial-gradient(600px circle at ${smoothX}px ${smoothY}px, rgba(0, 200, 232, 0.08), transparent 80%)`,
+        }}
+      />
+
       {/* Hero */}
       <section 
         ref={heroRef} 
-        onMouseMove={handleMouseMove}
         className="relative min-h-screen flex items-center justify-center overflow-hidden"
       >
-        {/* Dynamic Mouse Spotlight */}
-        <motion.div
-          className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
-          style={{
-            background: useMotionTemplate`radial-gradient(600px circle at ${smoothX}px ${smoothY}px, rgba(0, 200, 232, 0.08), transparent 80%)`,
-          }}
-        />
 
         {/* Mesh background */}
         <div className="absolute inset-0 bg-gradient-radial from-accent-cyan/5 via-transparent to-transparent pointer-events-none" />
