@@ -133,7 +133,9 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden relative">
+      <div className="absolute inset-0 bg-grid-pattern opacity-100 pointer-events-none z-0" />
+      
       {/* Hero */}
       <section 
         ref={heroRef} 
@@ -150,7 +152,6 @@ export default function Home() {
 
         {/* Mesh background */}
         <div className="absolute inset-0 bg-gradient-radial from-accent-cyan/5 via-transparent to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-100 pointer-events-none" />
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent-cyan/5 rounded-full blur-3xl animate-float pointer-events-none" />
         <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-brand-charcoal/5 rounded-full blur-3xl animate-float [animation-delay:3s]" />
 

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle, ArrowLeft, ArrowRight, Send, Cpu, Bot, Factory, Monitor, Zap, Calendar, CalendarDays, Infinity as InfinityIcon } from 'lucide-react'
 import Button from '../components/ui/Button'
@@ -83,6 +84,7 @@ interface FormState {
 }
 
 export default function GetQuote() {
+  const navigate = useNavigate()
   const [step, setStep] = useState(1)
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -270,7 +272,7 @@ export default function GetQuote() {
                     })}
                   </div>
                   <button
-                    onClick={() => window.location.href = '/contact'}
+                    onClick={() => navigate('/contact')}
                     className="mt-4 text-sm text-slate-400 hover:text-slate-600 transition-colors"
                   >
                     Not sure yet? → Help me decide
