@@ -16,6 +16,7 @@ const About = lazy(() => import('./pages/About'))
 const FAQ = lazy(() => import('./pages/FAQ'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Admin = lazy(() => import('./pages/Admin'))
+const AgriSprayApp = lazy(() => import('./agrispray/AgriSprayApp'))
 
 const pageVariants = {
   initial: { opacity: 0, y: 12 },
@@ -33,7 +34,8 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
 
 function AppRoutes() {
   const location = useLocation()
-  const isAdmin = location.pathname.startsWith('/admin')
+  // the AgriSpray portals have their own header and bottom bar
+  const isAdmin = location.pathname.startsWith('/admin') || location.pathname.startsWith('/agrispray')
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -48,7 +50,7 @@ function AppRoutes() {
             <div className="w-8 h-8 border-2 border-accent-cyan border-t-transparent rounded-full animate-spin" />
           </div>
         }>
-          <Routes location={location} key={location.pathname}>
+          <Routes location={location} key={location.pathname.startsWith('/agrispray') ? '/agrispray' : location.pathname}>
             <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
             <Route path="/services" element={<PageWrapper><Services /></PageWrapper>} />
             <Route path="/services/:slug" element={<PageWrapper><ServiceDetail /></PageWrapper>} />
@@ -60,6 +62,7 @@ function AppRoutes() {
             <Route path="/faq" element={<PageWrapper><FAQ /></PageWrapper>} />
             <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/agrispray/*" element={<AgriSprayApp />} />
             <Route path="*" element={
               <PageWrapper>
                 <div className="min-h-screen flex items-center justify-center text-center px-4">

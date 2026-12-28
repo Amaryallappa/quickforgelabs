@@ -16,6 +16,7 @@ const navLinks = [
   { label: 'How It Works', href: '/how-it-works' },
   { label: 'Community', href: '/community' },
   { label: 'About', href: '/about' },
+  { label: 'AgriSpray', href: '/agrispray' },
 ]
 
 export default function Navbar() {
