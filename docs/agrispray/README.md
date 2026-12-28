@@ -39,8 +39,8 @@ The second drives the Pi client through a full job with the link down and back u
 3. Turn on phone sign-in (Authentication > Providers > Phone) with an Indian SMS provider (MSG91 or Twilio), with a
    DLT-registered template.
 4. Make the first admin: `update agrispray.profiles set role = 'admin' where phone = '+91…';`
-5. Set `agrispray.app_settings` → `supplier` to the company's legal name, state and GSTIN (the state decides CGST/SGST
-   or IGST).
+5. Set `agrispray.app_settings` → `supplier` name and GSTIN. The state is Karnataka (confirmed); it decides CGST/SGST
+   or IGST.
 6. Deploy functions: `supabase functions deploy bot-api --no-verify-jwt`, `razorpay-webhook --no-verify-jwt`,
    `invoice-pay-link`; set secrets `CRON_SECRET`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`.
 7. Schedule daily: `POST /functions/v1/bot-api/v1/cron/expire-videos` with header `x-cron-secret`, and a monthly
@@ -49,8 +49,8 @@ The second drives the Pi client through a full job with the link down and back u
 
 ## Known gaps
 
-- Not compiled against the installed packages yet (`npm install` was not run). The new screens parse, and a type check
-  without React's types shows no errors beyond the missing packages.
+- `npm run build` (the site's strict TypeScript check, then Vite) passes. The screens have not yet been clicked through
+  against a live Supabase project.
 - No map tiles: the farm boundary is traced by walking corners with the phone's GPS, or typed; a satellite map
   (Leaflet with a tile licence) is the next UI step.
 - Operator role: data rules are in, the operator's day-route screen is not.
