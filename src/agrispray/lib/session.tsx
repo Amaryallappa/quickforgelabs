@@ -14,7 +14,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const loadProfile = useCallback(async (s: Session | null) => {
     if (!s) { setProfile(null); return }
     const { data } = await ag.from('profiles').select('*').eq('id', s.user.id).maybeSingle()
-    setProfile((data as Profile) ?? null)
+    if (data) return setProfile(data as Profile)
+    // first visit to the portal: make the AgriSpray profile (shop customers never get one)
+    const { data: made } = await ag.rpc('ensure_profile', { p_full_name: null })
+    setProfile((made as Profile) ?? null)
   }, [])
 
   useEffect(() => {

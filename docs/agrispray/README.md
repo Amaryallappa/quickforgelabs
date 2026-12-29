@@ -28,8 +28,17 @@ psql -h /tmp/pg -p 54329 -U postgres -d t2 -v ON_ERROR_STOP=1 -q \
 python3 bot-client/tests/test_client.py
 ```
 
-The first runs 39 checks on roles, row-level security, job rules, the bot API, video requests, tickets and invoices.
+The first runs 40 checks on roles, row-level security, job rules, the bot API, video requests, tickets and invoices.
 The second drives the Pi client through a full job with the link down and back up, then a video request and upload.
+
+## Living beside the QuickForge Labs shop
+
+The QuickForge Labs Supabase project (ref kuxlbjskyxojguarumqw) already holds the shop: products, orders, payments,
+user_profiles, admin_users, support_tickets and more in `public`. Everything here is in the separate `agrispray` schema,
+so no table, function or sequence name collides. Shared pieces: the `auth.users` sign-ins (an AgriSpray profile is made
+only when a person opens /agrispray, through `agrispray.ensure_profile`, so shop customers are never made farmers), a new
+private storage bucket `mission-videos`, one new storage read policy, and the realtime publication. Phone sign-in has to
+be turned on next to the shop's existing email codes.
 
 ## Go live (each step waits for the owner's yes)
 

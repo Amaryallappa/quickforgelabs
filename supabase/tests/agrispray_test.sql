@@ -20,7 +20,14 @@ insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-0000000000c2', '+919000000003'),  -- centre Y staff
   ('00000000-0000-0000-0000-0000000000f1', '+919000000004'),  -- farmer 1
   ('00000000-0000-0000-0000-0000000000f2', '+919000000005');  -- farmer 2
-select pg_temp.check((select count(*) = 5 from agrispray.profiles where role = 'farmer'), 'sign-up creates farmer profiles');
+select pg_temp.check((select count(*) = 0 from agrispray.profiles), 'a plain sign-up (e.g. a shop customer) gets no AgriSpray profile');
+do $$ declare u uuid; begin
+  for u in select id from auth.users loop
+    perform set_config('request.jwt.claim.sub', u::text, false);
+    perform agrispray.ensure_profile(null);
+  end loop;
+  perform set_config('request.jwt.claim.sub', '', false); end $$;
+select pg_temp.check((select count(*) = 5 from agrispray.profiles where role = 'farmer'), 'opening the portal creates a farmer profile');
 insert into agrispray.centres (id, name, district, state) values
   ('00000000-0000-0000-0000-0000000000a1', 'Kolhapur centre', 'Kolhapur', 'Maharashtra'),
   ('00000000-0000-0000-0000-0000000000a2', 'Belagavi centre', 'Belagavi', 'Karnataka');

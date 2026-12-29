@@ -409,17 +409,21 @@ $$ select value from agrispray.app_settings where key = k $$;
 -- Triggers
 -- ============================================================
 
--- New sign-up becomes a farmer profile.
-create or replace function agrispray.on_auth_user_created() returns trigger
+-- A person gets an AgriSpray profile the first time they open the portal, not on every sign-up,
+-- so customers of the QuickForge Labs shop who share this Supabase project are not made farmers.
+create or replace function agrispray.ensure_profile(p_full_name text default null) returns agrispray.profiles
 language plpgsql security definer set search_path = agrispray, pg_temp as $$
+declare me agrispray.profiles; u record;
 begin
+  if auth.uid() is null then raise exception 'sign in first'; end if;
+  select * into me from agrispray.profiles where id = auth.uid();
+  if me.id is not null then return me; end if;
+  select id, phone, raw_user_meta_data into u from auth.users where id = auth.uid();
   insert into agrispray.profiles (id, phone, full_name)
-  values (new.id, new.phone, nullif(new.raw_user_meta_data->>'full_name', ''))
-  on conflict (id) do nothing;
-  return new;
+  values (u.id, u.phone, coalesce(nullif(p_full_name, ''), nullif(u.raw_user_meta_data->>'full_name', '')))
+  on conflict (id) do nothing returning * into me;
+  return me;
 end $$;
-create trigger agrispray_on_auth_user_created after insert on auth.users
-  for each row execute function agrispray.on_auth_user_created();
 
 -- Only admin may change role or centre.
 create or replace function agrispray.guard_profile() returns trigger
@@ -1131,7 +1135,7 @@ language sql security definer set search_path = agrispray, pg_temp as $$
 $$;
 
 revoke all on all functions in schema agrispray from public;
-grant execute on function agrispray.my_role(), agrispray.my_centre(), agrispray.is_admin(),
+grant execute on function agrispray.ensure_profile(text), agrispray.my_role(), agrispray.my_centre(), agrispray.is_admin(),
   agrispray.can_see_farm(uuid), agrispray.can_see_bot(uuid), agrispray.can_see_mission(uuid), agrispray.mode_factor(text),
   agrispray.request_mission_video(uuid), agrispray.log_video_view(uuid), agrispray.send_bot_command(uuid, text, jsonb),
   agrispray.admin_register_bot(text, text, text), agrispray.admin_rotate_bot_key(uuid, text),

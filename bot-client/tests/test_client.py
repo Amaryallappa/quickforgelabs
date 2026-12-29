@@ -24,6 +24,7 @@ for f in ["supabase/tests/supabase_stub.sql", "supabase/migrations/20261228_agri
     sql((ROOT / f).read_text())
 sql(f"""
 insert into auth.users (id, phone) values ('00000000-0000-0000-0000-0000000000f1', '+919000000004');
+insert into agrispray.profiles (id, phone) values ('00000000-0000-0000-0000-0000000000f1', '+919000000004');
 insert into agrispray.centres (id, name, district, state) values ('00000000-0000-0000-0000-0000000000a1', 'Kolhapur', 'Kolhapur', 'Maharashtra');
 insert into agrispray.farms (id, farmer_id, centre_id, name, boundary, area_acres, planted_on)
 values ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000a1', 'Plot 3',
